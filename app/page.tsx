@@ -20,7 +20,7 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="hero">
-        <HeroVideo src="/hero.mp4" poster="/work/karkhana-documentary.jpg" />
+        <HeroVideo src="/hero.mp4" poster="/work/karkhana-documentary.webp" />
         <div className="hero__glow" aria-hidden="true" />
         <span className="hero__corner hero__corner--tl" aria-hidden="true" />
         <span className="hero__corner hero__corner--br" aria-hidden="true" />
@@ -42,7 +42,7 @@ export default function Home() {
             <a href="#work" className="btn btn--primary">
               Explore our work <span aria-hidden="true">↓</span>
             </a>
-            <Link href="/contact" className="btn btn--outline-light">
+            <Link prefetch={false} href="/contact" className="btn btn--outline-light">
               Discuss a project <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -77,7 +77,7 @@ export default function Home() {
                 <span>Digital Skills</span>
               </div>
               <div className="studio__action">
-                <Link href="/about" className="btn btn--outline-light">
+                <Link prefetch={false} href="/about" className="btn btn--outline-light">
                   Get to know us <span aria-hidden="true">↗</span>
                 </Link>
               </div>
@@ -163,7 +163,7 @@ export default function Home() {
         </div>
         <div className="container flow__foot label">
           <span>{capabilities.length} capabilities · one connected process</span>
-          <Link href="/services">The work moves forward ↗</Link>
+          <Link prefetch={false} href="/services">The work moves forward ↗</Link>
         </div>
       </section>
 
@@ -194,7 +194,7 @@ export default function Home() {
                 projects.find((p) => p.id === s.coverProject) ??
                 ({ visual: s.coverVisual } as Project);
               return (
-                <Link
+                <Link prefetch={false}
                   key={s.id}
                   href={`/services#${s.id}`}
                   className={`svc svc--${serviceTones[i]}`}
@@ -268,7 +268,7 @@ export default function Home() {
         <div className="container">
           <div className="clients__foot label">
             <span>Every partnership is a chance to learn, create and contribute.</span>
-            <Link href="/partners">Meet our partners ↗</Link>
+            <Link prefetch={false} href="/partners">Meet our partners ↗</Link>
           </div>
         </div>
       </section>
@@ -278,7 +278,7 @@ export default function Home() {
         <div className="container approach">
           <figure className="approach__photo">
             <Image
-              src="/janakpur.png"
+              src="/janakpur.webp"
               alt="The Janakpur Literature Festival mobile website, built by UDAY Idea Lab"
               fill
               sizes="(max-width: 860px) 90vw, 40vw"

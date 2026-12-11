@@ -23,10 +23,10 @@ export default function CTA({
         <div className="cta__side">
           <p>{text}</p>
           <div className="btn-row">
-            <Link href="/contact" className="btn btn--light">
+            <Link prefetch={false} href="/contact" className="btn btn--light">
               Get in touch <span aria-hidden="true">↗</span>
             </Link>
-            <Link href="/work" className="btn btn--outline">
+            <Link prefetch={false} href="/work" className="btn btn--outline">
               See our work
             </Link>
           </div>

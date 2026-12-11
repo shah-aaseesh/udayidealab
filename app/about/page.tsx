@@ -51,7 +51,7 @@ export default function About() {
               digital presence, communicate their work and create solutions of lasting
               value.
             </p>
-            <Link href="/services" className="link">
+            <Link prefetch={false} href="/services" className="link">
               See what we do <span aria-hidden="true">↗</span>
             </Link>
           </div>

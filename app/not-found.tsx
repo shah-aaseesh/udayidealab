@@ -16,10 +16,10 @@ export default function NotFound() {
           still open.
         </p>
         <div className="btn-row not-found__actions">
-          <Link href="/" className="btn btn--primary">
+          <Link prefetch={false} href="/" className="btn btn--primary">
             Back to home <span aria-hidden="true">↗</span>
           </Link>
-          <Link href="/work" className="btn btn--outline">
+          <Link prefetch={false} href="/work" className="btn btn--outline">
             See our work
           </Link>
         </div>

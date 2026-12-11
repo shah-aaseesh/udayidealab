@@ -1,10 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+// The video only loads on larger screens with a normal connection. Phones, data-saver mode and slow
+// connections keep the poster image, which saves visitors data and saves CDN bandwidth.
+const WIDE = "(min-width: 761px)";
+function subscribe(onChange: () => void) {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+function shouldLoadVideo() {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const slow = conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? "");
+  return window.matchMedia(WIDE).matches && !slow;
+}
 
 export default function HeroVideo({
   src = "/hero.mp4",
-  poster = "/work/karkhana-documentary.jpg",
+  poster = "/work/karkhana-documentary.webp",
 }: {
   src?: string;
   poster?: string;
@@ -13,10 +27,12 @@ export default function HeroVideo({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  // false while pre-rendering (no window), then decided in the browser
+  const load = useSyncExternalStore(subscribe, shouldLoadVideo, () => false);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !load) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotion = () => {
       if (reducedMotion.matches) video.pause();
@@ -25,7 +41,7 @@ export default function HeroVideo({
     syncMotion();
     reducedMotion.addEventListener("change", syncMotion);
     return () => reducedMotion.removeEventListener("change", syncMotion);
-  }, []);
+  }, [load]);
 
   const toggle = () => {
     if (!videoRef.current) return;
@@ -41,7 +57,7 @@ export default function HeroVideo({
       <video
         ref={videoRef}
         className="hero__video-local"
-        src={src}
+        src={load ? src : undefined}
         poster={poster}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -51,6 +67,7 @@ export default function HeroVideo({
         preload="metadata"
         aria-hidden="true"
       />
+      {load && (
       <button
         type="button"
         className="hero__pause"
@@ -59,6 +76,7 @@ export default function HeroVideo({
       >
         {playing ? "II" : "▶"}
       </button>
+      )}
     </>
   );
 }

@@ -204,7 +204,7 @@ export const projects: Project[] = [
     },
     visual: "browser",
     visualMeta: "janakpurliteraturefestival.com",
-    image: "/work/janakpur-literature-festival-website.jpg",
+    image: "/work/janakpur-literature-festival-website.webp",
     featured: true,
   },
   {
@@ -218,7 +218,7 @@ export const projects: Project[] = [
     link: { href: "https://traveljanakpur.com/", label: "Visit website" },
     visual: "browser",
     visualMeta: "traveljanakpur.com",
-    image: "/work/travel-janakpur.jpg",
+    image: "/work/travel-janakpur.webp",
     featured: true,
   },
   {
@@ -235,7 +235,7 @@ export const projects: Project[] = [
     },
     visual: "film",
     visualMeta: "cUdy-73Y4JM",
-    image: "/work/karkhana-documentary.jpg",
+    image: "/work/karkhana-documentary.webp",
     featured: true,
   },
   {
@@ -309,19 +309,19 @@ export const partners: Partner[] = [
   {
     name: "Travel Janakpur",
     sector: "Tourism",
-    logo: "/partners/travel-janakpur.jpg",
+    logo: "/partners/travel-janakpur.webp",
     tone: "sand",
   },
   {
     name: "Janakpur Literature Festival",
     sector: "Literature & culture",
-    logo: "/partners/janakpur-literature-festival.png",
+    logo: "/partners/janakpur-literature-festival.webp",
     tone: "sky",
   },
   {
     name: "Restless Development Nepal",
     sector: "Youth & community development",
-    logo: "/partners/restless-development.png",
+    logo: "/partners/restless-development.webp",
     tone: "lilac",
   },
   {
@@ -333,13 +333,13 @@ export const partners: Partner[] = [
   {
     name: "Binaytara Cancer Trust",
     sector: "Healthcare",
-    logo: "/partners/binaytara.png",
+    logo: "/partners/binaytara.webp",
     tone: "mint",
   },
   {
     name: "Leo District Council 325 F, Nepal",
     sector: "Youth leadership",
-    logo: "/partners/leo-325f.png",
+    logo: "/partners/leo-325f.webp",
     tone: "navy",
   },
 ];

@@ -67,13 +67,13 @@ export default function Nav() {
   return (
     <header className={`nav${solid || open ? " nav--solid" : ""}`}>
       <div className="container nav__bar">
-        <Link href="/" className="nav__logo" aria-label="UDAY Idea Lab, home" onClick={close}>
+        <Link prefetch={false} href="/" className="nav__logo" aria-label="UDAY Idea Lab, home" onClick={close}>
           <Logo />
         </Link>
 
         <nav className="nav__links" aria-label="Main">
           {nav.map((item) => (
-            <Link
+            <Link prefetch={false}
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
@@ -81,7 +81,7 @@ export default function Nav() {
               {item.label}
             </Link>
           ))}
-          <Link href="/contact" className="nav__talk">
+          <Link prefetch={false} href="/contact" className="nav__talk">
             Let’s talk <span aria-hidden="true">↗</span>
           </Link>
         </nav>
@@ -102,7 +102,7 @@ export default function Nav() {
         <nav className="container" aria-label="Mobile">
           {[{ href: "/", label: "Home" }, ...nav, { href: "/contact", label: "Let’s talk" }].map(
             (item, i) => (
-              <Link
+              <Link prefetch={false}
                 key={item.href}
                 href={item.href}
                 onClick={close}

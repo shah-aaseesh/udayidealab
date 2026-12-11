@@ -69,7 +69,7 @@ export default function Services() {
                     <ul className="related">
                       {related.map((p) => (
                         <li key={p.id}>
-                          <Link href={`/work#${p.id}`}>
+                          <Link prefetch={false} href={`/work#${p.id}`}>
                             <span>
                               {p.title}
                               <small>{p.client}</small>

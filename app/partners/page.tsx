@@ -59,7 +59,7 @@ export default function Partners() {
                   </div>
                   <div className="partner-list__work">
                     {work.map((w) => (
-                      <Link key={w.id} href={`/work#${w.id}`} className="ulink">
+                      <Link prefetch={false} key={w.id} href={`/work#${w.id}`} className="ulink">
                         {w.kind} <span aria-hidden="true">↗</span>
                       </Link>
                     ))}

@@ -38,7 +38,7 @@ export default function WorkGrid({
 
       <div className="work-grid">
         {shown.map((p, i) => (
-          <Link key={p.id} href={`/work#${p.id}`} className="work-card">
+          <Link prefetch={false} key={p.id} href={`/work#${p.id}`} className="work-card">
             <ProjectVisual
               project={p}
               sizes={i === 0 ? "(max-width: 860px) 100vw, 70vw" : "(max-width: 760px) 100vw, 50vw"}

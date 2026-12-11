@@ -11,7 +11,7 @@ export default function LogoCarousel({ partners }: { partners: Partner[] }) {
       <div className="logo-carousel__mask">
         <div className="logo-carousel__track">
           {trackPartners.map((p, idx) => (
-            <Link
+            <Link prefetch={false}
               key={`${p.name}-${idx}`}
               href="/partners"
               className="logo-carousel__item"
@@ -32,7 +32,7 @@ export default function LogoCarousel({ partners }: { partners: Partner[] }) {
         </div>
         <div className="logo-carousel__track" aria-hidden="true">
           {trackPartners.map((p, idx) => (
-            <Link
+            <Link prefetch={false}
               key={`dup-${p.name}-${idx}`}
               href="/partners"
               tabIndex={-1}
